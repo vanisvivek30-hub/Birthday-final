@@ -1,0 +1,144 @@
+body{
+    margin:0;
+    background:#111;
+    color:white;
+    text-align:center;
+    font-family:sans-serif;
+    overflow-x:hidden;
+}
+
+h1{
+    margin-top:40px;
+}
+
+/* Cake Container */
+.cake-container{
+    position:relative;
+    width:320px;
+    height:360px;
+    margin:60px auto;
+}
+
+/* Common Layer Style */
+.layer{
+    position:absolute;
+    left:50%;
+    transform:translateX(-50%);
+    border-radius:20px;
+    box-shadow:0 15px 30px rgba(0,0,0,0.6);
+    overflow:hidden;   /* IMPORTANT FIX */
+}
+
+/* 🍓 STRAWBERRY BASE */
+.bottom{
+    width:300px;
+    height:120px;
+    bottom:0;
+    background:linear-gradient(to bottom,#ff9ccf 45%,#ff4d94 45%);
+}
+
+/* 🥭 MANGO LAYER */
+.middle{
+    width:220px;
+    height:100px;
+    bottom:120px;
+    background:linear-gradient(to bottom,#ffd966 45%,#ff9900 45%);
+}
+
+/* 🍍 PINEAPPLE TOP */
+.top{
+    width:150px;
+    height:80px;
+    bottom:220px;
+    background:linear-gradient(to bottom,#fff7b3 45%,#ffcc00 45%);
+}
+
+/* Top Cream */
+.layer::before{
+    content:"";
+    position:absolute;
+    top:-12px;
+    left:5%;
+    width:90%;
+    height:25px;
+    background:linear-gradient(to bottom,#ffffff,#f2f2f2);
+    border-radius:20px;
+    box-shadow:0 5px 10px rgba(0,0,0,0.2);
+}
+
+/* Middle Cream Line */
+.layer span{
+    position:absolute;
+    top:45%;
+    left:8%;
+    width:84%;
+    height:12px;
+    background:linear-gradient(to bottom,#ffffff,#f1f1f1);
+    border-radius:10px;
+}
+
+/* Candle */
+.candle{
+    position:absolute;
+    width:12px;
+    height:40px;
+    background:#ff69b4;
+    left:50%;
+    transform:translateX(-50%);
+    bottom:300px;
+    border-radius:4px;
+}
+
+/* Flame */
+.flame{
+    width:15px;
+    height:20px;
+    background:orange;
+    border-radius:50%;
+    position:absolute;
+    top:-20px;
+    left:50%;
+    transform:translateX(-50%);
+    animation:flameFlicker 0.3s infinite alternate;
+}
+
+@keyframes flameFlicker{
+    from{ transform:translateX(-50%) scale(1); }
+   to{ transform:translateX(-50%) scale(1.2); }
+}
+
+/* Slice Piece */
+.slice{
+    position:absolute;
+    width:80px;
+    height:80px;
+    background:linear-gradient(to bottom,#ff9ccf 45%,#ff4d94 45%);
+    bottom:0;
+    left:50%;
+    transform:translateX(-50%);
+    clip-path:polygon(0 0,100% 50%,0 100%);
+    display:none;
+}
+
+/* Button */
+button{
+    padding:12px 25px;
+    font-size:18px;
+    border:none;
+    border-radius:30px;
+    background:hotpink;
+    color:white;
+    cursor:pointer;
+    transition:0.3s;
+}
+
+button:hover{
+    transform:scale(1.05);
+}
+
+/* Message */
+.message{
+    margin-top:20px;
+    font-size:20px;
+    display:none;
+}
